@@ -1,6 +1,6 @@
 // app.js — Motor Principal Printing Shop Soluciones Gráficas:
 // • Física de resortes en WebAssembly (SpringBank)
-// • Muestrario 3D PBR (Three.js + RoomEnvironment + Normal Maps desde Web Worker)
+// • Muestrario 3D PBR de 6 texturas de papel (Three.js + RoomEnvironment + Web Worker)
 // • Fondo Canvas CMYK + Animación de Registro Fotomecánico inmune al scroll
 // • Modales, Guía de Presupuesto con WhatsApp precargado, Galería + Lightbox y Horarios UTC-3
 
@@ -129,10 +129,8 @@ const AmbientPressCanvas = (() => {
     ctx.clearRect(0, 0, W, H);
     const isDark = document.body.getAttribute('data-theme') === 'press';
 
-    // Sutil trama de puntos halftone en las esquinas
     const step = 30;
-    const dotCol = isDark ? 'rgba(255,255,255,0.045)' : 'rgba(13,16,20,0.05)';
-    ctx.fillStyle = dotCol;
+    ctx.fillStyle = isDark ? 'rgba(255,255,255,0.045)' : 'rgba(13,16,20,0.05)';
     for (let y = 16; y < H; y += step) {
       for (let x = 16; x < W; x += step) {
         const dx = (x / W - 0.5) * 2;
@@ -146,7 +144,6 @@ const AmbientPressCanvas = (() => {
       }
     }
 
-    // Cruces de registro CMYK flotantes con deriva calmada
     const colors = isDark
       ? ['rgba(0,174,239,0.22)', 'rgba(236,0,140,0.20)', 'rgba(255,208,0,0.18)', 'rgba(255,255,255,0.16)']
       : ['rgba(0,159,227,0.18)', 'rgba(230,0,126,0.16)', 'rgba(217,164,0,0.18)', 'rgba(13,16,20,0.14)'];
@@ -235,7 +232,7 @@ function initRegReveal() {
     });
   }
 
-  const halfLens = 9; // Centro óptico exacto del SVG 18×18 (12/24 * 18)
+  const halfLens = 9;
   function placeCrosshair(localX, rot = 0, scale = 1) {
     crosshair.style.transform = `translate3d(${(localX - halfLens).toFixed(2)}px, -50%, 0) scale(${scale}) rotate(${rot}deg)`;
   }
@@ -383,7 +380,7 @@ class SpringBank {
 }
 
 /* ==========================================================================
-   6. MUESTRARIO 3D PBR EN VIVO (THREE.JS + WEB WORKER NORMAL MAPS)
+   6. MUESTRARIO 3D PBR EN VIVO (6 TEXTURAS DE PAPEL + RELIEVE REAL)
    ========================================================================== */
 const Swatch3D = (() => {
   const wrap = document.getElementById('swatchStageWrap');
@@ -402,7 +399,6 @@ const Swatch3D = (() => {
   let isFlipped = false;
   const normalCache = new Map();
 
-  // WebGL Renderer transparente dentro del contenedor
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -416,30 +412,30 @@ const Swatch3D = (() => {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
-  scene.environmentIntensity = 0.44;
+  scene.environmentIntensity = 0.48;
 
   const camera = new THREE.PerspectiveCamera(34, 1.6, 0.1, 100);
   camera.position.set(0, 0, 5.2);
 
-  const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.15);
-  keyLight.position.set(-2.0, 2.2, 6.2);
+  // Luz principal más rasante para realzar brillo, mate, fibras kraft y trama de lino
+  const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.24);
+  keyLight.position.set(-2.4, 2.0, 5.6);
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xdff2ff, 0.65);
+  const fillLight = new THREE.DirectionalLight(0xdff2ff, 0.68);
   fillLight.position.set(3.6, -1.6, 4.4);
   scene.add(fillLight);
 
-  const rimLight = new THREE.DirectionalLight(0xffe7f3, 0.42);
+  const rimLight = new THREE.DirectionalLight(0xffe7f3, 0.40);
   rimLight.position.set(0.5, 2.8, -3.5);
   scene.add(rimLight);
 
   const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcad2dc, 0.46);
   scene.add(hemiLight);
 
-  // Geometría biselada realista de cartulina gruesa
   const CARD_W = 3.40;
   const CARD_H = 2.14;
-  const CARD_R = 0.16;
+  const CARD_R = 0.15;
   const DEPTH = 0.036;
   const BEVEL = 0.012;
 
@@ -476,9 +472,9 @@ const Swatch3D = (() => {
 
   const rimMat = new THREE.MeshPhysicalMaterial({
     color: activeFinish.rimEdge,
-    metalness: 0.45,
-    roughness: 0.36,
-    clearcoat: 0.25,
+    metalness: activeFinish.useFoil ? 0.55 : 0.08,
+    roughness: activeFinish.id === 'ilustracion_brillo' ? 0.25 : 0.65,
+    clearcoat: activeFinish.id === 'ilustracion_brillo' ? 0.55 : 0.08,
   });
 
   const frontMat = new THREE.MeshPhysicalMaterial({
@@ -494,9 +490,10 @@ const Swatch3D = (() => {
 
   const backMat = new THREE.MeshPhysicalMaterial({
     map: activeMaps.backTex,
-    metalness: activeFinish.useFoil ? 0.14 : 0.02,
-    roughness: Math.min(0.92, activeFinish.roughness + 0.08),
-    clearcoat: activeFinish.useFoil ? 0.16 : 0.06,
+    metalness: activeFinish.useFoil ? 0.06 : activeFinish.metalness * 0.5,
+    roughness: Math.min(0.94, activeFinish.roughness + 0.06),
+    clearcoat: activeFinish.clearcoat,
+    clearcoatRoughness: activeFinish.clearcoatRoughness,
     polygonOffset: true,
     polygonOffsetFactor: -1,
   });
@@ -516,7 +513,6 @@ const Swatch3D = (() => {
 
   scene.add(cardGroup);
 
-  // Worker para Normal Maps procedurales de cada papel
   let worker = null;
   function requestNormalMap(kind) {
     if (normalCache.has(kind)) {
@@ -554,11 +550,10 @@ const Swatch3D = (() => {
     frontMat.normalScale.set(activeFinish.normalScale, activeFinish.normalScale);
     frontMat.needsUpdate = true;
     backMat.normalMap = tex;
-    backMat.normalScale.set(activeFinish.normalScale * 0.45, activeFinish.normalScale * 0.45);
+    backMat.normalScale.set(activeFinish.normalScale * 0.85, activeFinish.normalScale * 0.85);
     backMat.needsUpdate = true;
   }
 
-  // Resortes WASM: [0]=rotX, [1]=rotY, [2]=scale, [3]=lightX, [4]=lightY
   const springs = new SpringBank(5);
   springs.setImmediate(2, 0.90);
   springs.configure(2, 1.0, 180, 20);
@@ -609,12 +604,17 @@ const Swatch3D = (() => {
     frontMat.needsUpdate = true;
 
     backMat.map = activeMaps.backTex;
-    backMat.metalness = next.useFoil ? 0.14 : 0.02;
-    backMat.roughness = Math.min(0.92, next.roughness + 0.08);
-    backMat.clearcoat = next.useFoil ? 0.16 : 0.06;
+    backMat.metalness = next.useFoil ? 0.06 : next.metalness * 0.5;
+    backMat.roughness = Math.min(0.94, next.roughness + 0.06);
+    backMat.clearcoat = next.clearcoat;
+    backMat.clearcoatRoughness = next.clearcoatRoughness;
     backMat.needsUpdate = true;
 
     rimMat.color.set(next.rimEdge);
+    rimMat.metalness = next.useFoil ? 0.55 : 0.08;
+    rimMat.roughness = next.id === 'ilustracion_brillo' ? 0.25 : 0.65;
+    rimMat.clearcoat = next.id === 'ilustracion_brillo' ? 0.55 : 0.08;
+    rimMat.needsUpdate = true;
 
     requestNormalMap(next.id);
 
@@ -689,7 +689,6 @@ const Swatch3D = (() => {
     if (moved < 8) {
       flipCard();
     } else {
-      // Suave acomode al plano más cercano (frente o dorso)
       const normY = ((baseRotY % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
       isFlipped = normY > Math.PI * 0.5 && normY < Math.PI * 1.5;
       baseRotX = 0;
@@ -699,7 +698,6 @@ const Swatch3D = (() => {
     }
   });
 
-  // Inicializar Normal Map inicial + ocultar loader
   requestNormalMap(activeFinish.id);
   setTimeout(() => loader?.classList.add('is-ready'), 260);
 
@@ -711,11 +709,12 @@ const Swatch3D = (() => {
     const t = clock.elapsedTime;
 
     if (!isDragging) {
-      springs.configure(0, baseRotX + hoverY * 0.14 + Math.sin(t * 0.9) * 0.03, 120, 18);
-      springs.configure(1, baseRotY + hoverX * 0.18 + Math.sin(t * 0.65) * 0.08, 120, 18);
+      springs.configure(0, baseRotX + hoverY * 0.16 + Math.sin(t * 0.9) * 0.035, 120, 18);
+      springs.configure(1, baseRotY + hoverX * 0.22 + Math.sin(t * 0.65) * 0.10, 120, 18);
     }
-    springs.configure(3, -2.0 + hoverX * 2.4 + Math.sin(t * 0.8) * 0.8, 90, 16);
-    springs.configure(4, 2.2 - hoverY * 1.4, 90, 16);
+    // Barrido de luz suave para revelar el contraste brillo/mate/relieve
+    springs.configure(3, -2.4 + hoverX * 2.8 + Math.sin(t * 0.85) * 1.15, 90, 16);
+    springs.configure(4, 2.0 - hoverY * 1.6, 90, 16);
     springs.stepAll(dt);
 
     cardGroup.rotation.x = springs.get(0);
@@ -724,7 +723,7 @@ const Swatch3D = (() => {
     cardGroup.scale.set(sc, sc, sc);
     cardGroup.position.y = Math.sin(t * 1.25) * 0.035;
 
-    keyLight.position.set(springs.get(3), springs.get(4), 6.2);
+    keyLight.position.set(springs.get(3), springs.get(4), 5.6);
     renderer.render(scene, camera);
   }
   renderLoop();
@@ -912,7 +911,7 @@ window.addEventListener('keydown', (e) => {
    ========================================================================== */
 function updateLiveHours() {
   const arg = new Date(Date.now() - 3 * 3600000);
-  const day = arg.getUTCDay(); // 0=Dom .. 6=Sáb
+  const day = arg.getUTCDay();
   const timeVal = arg.getUTCHours() + arg.getUTCMinutes() / 60;
   const pill = document.getElementById('liveStatusPill');
   const row = document.getElementById('slotMonFri');
