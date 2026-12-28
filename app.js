@@ -20,34 +20,12 @@ const isMobilePerf =
   window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
 
 /* ==========================================================================
-   1. HÁPTICA Y MICRO AUDIO TÁCTIL (0 KB · WEB AUDIO API)
+   1. HÁPTICA SUTIL
    ========================================================================== */
-let soundEnabled = false;
-let audioCtx = null;
-
-function triggerHaptic(ms = 8) {
+function triggerHaptic(ms = 7) {
   if (typeof navigator !== 'undefined' && navigator.vibrate) {
     try { navigator.vibrate(ms); } catch {}
   }
-}
-
-function playTactileTone(freq = 540, duration = 0.048, vol = 0.025) {
-  if (!soundEnabled) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(freq * 0.65, audioCtx.currentTime + duration);
-    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-  } catch {}
 }
 
 document.addEventListener('pointerdown', (e) => {
@@ -61,8 +39,6 @@ document.addEventListener('pointerdown', (e) => {
    ========================================================================== */
 const themeToggleBtn = document.getElementById('themeToggleBtn');
 const themeToggleLabel = document.getElementById('themeToggleLabel');
-const soundToggleBtn = document.getElementById('soundToggleBtn');
-const soundToggleLabel = document.getElementById('soundToggleLabel');
 const metaThemeColor = document.getElementById('metaThemeColor');
 
 function applyTheme(mode) {
@@ -81,16 +57,6 @@ function applyTheme(mode) {
 themeToggleBtn?.addEventListener('click', () => {
   const next = document.body.getAttribute('data-theme') === 'press' ? 'paper' : 'press';
   applyTheme(next);
-  playTactileTone(next === 'press' ? 420 : 620, 0.05);
-});
-
-soundToggleBtn?.addEventListener('click', () => {
-  soundEnabled = !soundEnabled;
-  soundToggleBtn.classList.toggle('is-active', soundEnabled);
-  if (soundToggleLabel) {
-    soundToggleLabel.textContent = soundEnabled ? '🔊 Sonido' : '🔈 Sonido';
-  }
-  if (soundEnabled) playTactileTone(660, 0.06, 0.03);
 });
 
 /* ==========================================================================
@@ -304,10 +270,7 @@ function initRegReveal() {
     if (finished) { measure(); dockRight(); }
   }, { passive: true });
 
-  container.addEventListener('click', () => {
-    playTactileTone(620, 0.05);
-    runScan();
-  });
+  container.addEventListener('click', runScan);
 }
 
 /* ==========================================================================
@@ -417,7 +380,6 @@ const Swatch3D = (() => {
   const camera = new THREE.PerspectiveCamera(34, 1.6, 0.1, 100);
   camera.position.set(0, 0, 5.2);
 
-  // Luz principal más rasante para realzar brillo, mate, fibras kraft y trama de lino
   const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.24);
   keyLight.position.set(-2.4, 2.0, 5.6);
   scene.add(keyLight);
@@ -627,7 +589,6 @@ const Swatch3D = (() => {
     if (!silent) {
       springs.setImmediate(2, 0.94);
       springs.configure(2, 1.0, 240, 20);
-      playTactileTone(590, 0.05);
     }
   }
 
@@ -642,7 +603,6 @@ const Swatch3D = (() => {
     baseRotX = 0;
     springs.configure(0, baseRotX, 175, 21);
     springs.configure(1, baseRotY, 175, 21);
-    playTactileTone(isFlipped ? 680 : 480, 0.055);
   }
 
   btnFlip?.addEventListener('click', flipCard);
@@ -652,7 +612,6 @@ const Swatch3D = (() => {
     baseRotY = 0;
     springs.configure(0, 0, 180, 22);
     springs.configure(1, 0, 180, 22);
-    playTactileTone(520, 0.045);
   });
 
   canvas.addEventListener('pointerdown', (e) => {
@@ -712,7 +671,6 @@ const Swatch3D = (() => {
       springs.configure(0, baseRotX + hoverY * 0.16 + Math.sin(t * 0.9) * 0.035, 120, 18);
       springs.configure(1, baseRotY + hoverX * 0.22 + Math.sin(t * 0.65) * 0.10, 120, 18);
     }
-    // Barrido de luz suave para revelar el contraste brillo/mate/relieve
     springs.configure(3, -2.4 + hoverX * 2.8 + Math.sin(t * 0.85) * 1.15, 90, 16);
     springs.configure(4, 2.0 - hoverY * 1.6, 90, 16);
     springs.stepAll(dt);
@@ -765,7 +723,6 @@ document.querySelectorAll('[data-modal]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const data = INFO_MODALS[btn.dataset.modal];
     if (!data) return;
-    playTactileTone(580, 0.05);
 
     infoModalTitle.textContent = data.title;
     infoModalBody.innerHTML = `
@@ -801,7 +758,6 @@ function selectQuoteTab(key) {
 }
 
 document.getElementById('openQuoteGuideBtn')?.addEventListener('click', () => {
-  playTactileTone(610, 0.05);
   selectQuoteTab('revistas');
   openModal(quoteModal);
 });
@@ -809,7 +765,6 @@ document.getElementById('openQuoteGuideBtn')?.addEventListener('click', () => {
 document.getElementById('quoteTabs')?.addEventListener('click', (e) => {
   const btn = e.target.closest('.quote-tab-btn');
   if (btn && btn.dataset.quote) {
-    playTactileTone(540, 0.04);
     selectQuoteTab(btn.dataset.quote);
   }
 });
@@ -825,7 +780,7 @@ document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
 });
 
 /* ==========================================================================
-   8. GALERÍA REAL (7 FOTOS DEL REPO) + LIGHTBOX TÁCTIL
+   8. GALERÍA (7 FOTOS DEL REPO) + LIGHTBOX TÁCTIL
    ========================================================================== */
 const galleryStrip = document.getElementById('galleryStrip');
 const lbModal = document.getElementById('galleryLightbox');
@@ -874,7 +829,6 @@ function updateLightbox() {
 function openLightbox(idx) {
   currentPhotoIdx = idx;
   updateLightbox();
-  playTactileTone(560, 0.04);
   openModal(lbModal);
 }
 
