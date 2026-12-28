@@ -1,5 +1,5 @@
 // card-textures.js — Datos reales humanos, teoría cromática HSL,
-// sustratos PBR de imprenta offset y mapas Canvas HD (Color + Barniz UV + QR).
+// 6 sustratos PBR minimalistas de imprenta offset y mapas Canvas HD.
 import * as THREE from 'three';
 
 export const RAW_BASE = 'https://raw.githubusercontent.com/linkuniversal/printingshop/main/';
@@ -195,7 +195,7 @@ export const QUOTE_GUIDES = {
 };
 
 /* ==========================================================================
-   4. UTILIDADES CROMÁTICAS HSL (HEREDADAS DEL MOTOR GIFT CARDS)
+   4. UTILIDADES CROMÁTICAS HSL
    ========================================================================== */
 export function hexToHsl(hex) {
   const clean = hex.replace('#', '');
@@ -237,211 +237,191 @@ export function makeThemedColor(baseHex, deltaL, deltaS = 0) {
 function createFoilGradient(ctx, x1, y1, x2, y2) {
   const g = ctx.createLinearGradient(x1, y1, x2, y2);
   g.addColorStop(0.00, '#9E7432');
-  g.addColorStop(0.24, '#EDD6A4');
+  g.addColorStop(0.24, '#F1DCAB');
   g.addColorStop(0.50, '#C89B49');
-  g.addColorStop(0.76, '#F4E3B8');
-  g.addColorStop(1.00, '#916728');
+  g.addColorStop(0.76, '#F5E5BD');
+  g.addColorStop(1.00, '#8E6526');
   return g;
 }
 
 /* ==========================================================================
-   5. DEFINICIÓN DE 4 SUSTRATOS REALES DE IMPRENTA OFFSET
+   5. DEFINICIÓN DE 6 TEXTURAS REALES DE PAPEL / TERMINACIÓN
    ========================================================================== */
 export const FINISHES = [
   {
-    id: 'ilustracion',
-    label: 'Ilustración UV',
-    specChip: 'CMYK + Laca UV',
-    readout: 'Laca sectorizada · Laminado mate o brillante',
-    base: '#FAF8F4',
-    baseGrad: '#ECE8DF',
-    ink: '#0D1014',
-    subInk: '#4A5360',
+    id: 'ilustracion_brillo',
+    label: 'Papel Ilustración Brillante',
+    specChip: 'Brillo',
+    readout: 'Papel ilustración brillante · Acabado liso y luminoso',
+    base: '#FAFBFD',
+    baseGrad: '#E5EBF2',
+    ink: '#0E1319',
+    subInk: '#4A5563',
     accent: '#009FE3',
-    accent2: '#E6007E',
-    accent3: '#FFCC00',
-    rimEdge: '#D6D1C5',
-    backBase: '#FFFFFF',
-    backHeader: '#0D1014',
+    rimEdge: '#CFD6DF',
     useFoil: false,
     isKraft: false,
-    metalness: 0.06,
-    roughness: 0.62,
-    clearcoat: 0.52,
-    clearcoatRoughness: 0.22,
-    normalScale: 0.14,
+    isTextured: false,
+    metalness: 0.08,
+    roughness: 0.22,
+    clearcoat: 0.86,
+    clearcoatRoughness: 0.12,
+    normalScale: 0.09,
+    roughBaseHex: '#3A3A3A',
   },
   {
-    id: 'hotstamping',
-    label: 'Hot Stamping',
-    specChip: 'Foil Metálico',
-    readout: 'Cartulina negra + Hot stamping + Laca mate',
-    base: '#171B24',
-    baseGrad: '#0C0F14',
-    ink: '#F8F4EC',
-    subInk: 'rgba(248, 244, 236, 0.78)',
-    accent: '#D9B66B',
-    accent2: '#C89B49',
-    accent3: '#F4E3B8',
-    rimEdge: '#C79F56',
-    backBase: '#141821',
-    backHeader: '#0B0D12',
-    useFoil: true,
+    id: 'ilustracion_mate',
+    label: 'Papel Ilustración Mate',
+    specChip: 'Mate',
+    readout: 'Papel ilustración mate · Superficie satinada suave',
+    base: '#F5F3EE',
+    baseGrad: '#E5E1D7',
+    ink: '#161A20',
+    subInk: '#555E6B',
+    accent: '#E6007E',
+    rimEdge: '#CFCBC0',
+    useFoil: false,
     isKraft: false,
-    metalness: 0.24,
-    roughness: 0.58,
-    clearcoat: 0.34,
-    clearcoatRoughness: 0.28,
-    normalScale: 0.26,
+    isTextured: false,
+    metalness: 0.02,
+    roughness: 0.72,
+    clearcoat: 0.14,
+    clearcoatRoughness: 0.52,
+    normalScale: 0.18,
+    roughBaseHex: '#B8B8B8',
   },
   {
     id: 'kraft',
-    label: 'Cartulina Kraft',
-    specChip: 'Kraft + 1/4 Colores',
-    readout: 'Fibras naturales · Packaging y bolsas de papel',
-    base: '#C8A47A',
-    baseGrad: '#AE865B',
-    ink: '#1C140C',
+    label: 'Papel Madera / Kraft',
+    specChip: 'Kraft',
+    readout: 'Papel madera / Kraft · Fibras naturales de celulosa',
+    base: '#C9A47B',
+    baseGrad: '#AF875C',
+    ink: '#1F160D',
     subInk: '#4B3622',
-    accent: '#1C140C',
-    accent2: '#9F2B28',
-    accent3: '#145E5A',
+    accent: '#2B1F14',
     rimEdge: '#9A744C',
-    backBase: '#D1B089',
-    backHeader: '#2B1F14',
     useFoil: false,
     isKraft: true,
-    metalness: 0.02,
-    roughness: 0.88,
-    clearcoat: 0.05,
-    clearcoatRoughness: 0.72,
-    normalScale: 0.32,
-  },
-  {
-    id: 'obra',
-    label: 'Obra Mate',
-    specChip: 'Obra Sin Estucar',
-    readout: 'Libros, manuales y catálogos editoriales',
-    base: '#F7F4EC',
-    baseGrad: '#E8E3D5',
-    ink: '#1B222C',
-    subInk: '#55606F',
-    accent: '#E6007E',
-    accent2: '#009FE3',
-    accent3: '#0D1014',
-    rimEdge: '#CFC8B7',
-    backBase: '#FAF8F2',
-    backHeader: '#1B222C',
-    useFoil: false,
-    isKraft: false,
+    isTextured: false,
     metalness: 0.01,
     roughness: 0.90,
     clearcoat: 0.03,
     clearcoatRoughness: 0.78,
+    normalScale: 0.36,
+    roughBaseHex: '#EAEAEA',
+  },
+  {
+    id: 'texturado',
+    label: 'Papel Texturado',
+    specChip: 'Texturado',
+    readout: 'Papel texturado · Trama táctil tipo lino y algodón',
+    base: '#F4EFE4',
+    baseGrad: '#E3DBC9',
+    ink: '#1D1A16',
+    subInk: '#5C5449',
+    accent: '#7D6A52',
+    rimEdge: '#CFC6B3',
+    useFoil: false,
+    isKraft: false,
+    isTextured: true,
+    metalness: 0.01,
+    roughness: 0.88,
+    clearcoat: 0.04,
+    clearcoatRoughness: 0.72,
+    normalScale: 0.44,
+    roughBaseHex: '#E0E0E0',
+  },
+  {
+    id: 'hotstamping',
+    label: 'Hot Stamping',
+    specChip: 'Hot Stamping',
+    readout: 'Cartulina negra mate · Foil metálico en el título',
+    base: '#161A22',
+    baseGrad: '#0C0F14',
+    ink: '#F8F4EC',
+    subInk: 'rgba(248, 244, 236, 0.76)',
+    accent: '#D9B66B',
+    rimEdge: '#C79F56',
+    useFoil: true,
+    isKraft: false,
+    isTextured: false,
+    metalness: 0.22,
+    roughness: 0.60,
+    clearcoat: 0.28,
+    clearcoatRoughness: 0.30,
     normalScale: 0.24,
+    roughBaseHex: '#DEDEDE',
+  },
+  {
+    id: 'obra',
+    label: 'Papel Obra Mate',
+    specChip: 'Obra',
+    readout: 'Papel obra sin estucar · Diente natural editorial',
+    base: '#FAF8F2',
+    baseGrad: '#EBE6D9',
+    ink: '#1B222C',
+    subInk: '#596372',
+    accent: '#0D1014',
+    rimEdge: '#D2CCBC',
+    useFoil: false,
+    isKraft: false,
+    isTextured: false,
+    metalness: 0.01,
+    roughness: 0.92,
+    clearcoat: 0.02,
+    clearcoatRoughness: 0.84,
+    normalScale: 0.26,
+    roughBaseHex: '#F0F0F0',
   },
 ];
 
 /* ==========================================================================
-   6. DIBUJO TÉCNICO DE IMPRENTA SOBRE CANVAS PBR (FRENTE, UV, DORSO + QR)
+   6. PINTURA VISUAL SUTIL DEL SUSTRATO + TARJETA MINIMALISTA (SOLO TÍTULO Y PAPEL)
    ========================================================================== */
-function drawCropMarks(ctx, w, h, m, len, color, alpha = 0.55) {
+function drawKraftFibers(ctx, W, H) {
   ctx.save();
-  ctx.strokeStyle = color;
-  ctx.globalAlpha = alpha;
-  ctx.lineWidth = 2.6;
-  ctx.beginPath();
-  // Arriba Izq
-  ctx.moveTo(m - len, m); ctx.lineTo(m - 10, m);
-  ctx.moveTo(m, m - len); ctx.lineTo(m, m - 10);
-  // Arriba Der
-  ctx.moveTo(w - m + 10, m); ctx.lineTo(w - m + len, m);
-  ctx.moveTo(w - m, m - len); ctx.lineTo(w - m, m - 10);
-  // Abajo Izq
-  ctx.moveTo(m - len, h - m); ctx.lineTo(m - 10, h - m);
-  ctx.moveTo(m, h - m + 10); ctx.lineTo(m, h - m + len);
-  // Abajo Der
-  ctx.moveTo(w - m + 10, h - m); ctx.lineTo(w - m + len, h - m);
-  ctx.moveTo(w - m, h - m + 10); ctx.lineTo(w - m, h - m + len);
-  ctx.stroke();
-  ctx.restore();
-}
-
-function drawRegistrationTarget(ctx, cx, cy, r, color, alpha = 0.85) {
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.globalAlpha = alpha;
-  ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.moveTo(cx - r * 1.45, cy); ctx.lineTo(cx + r * 1.45, cy);
-  ctx.moveTo(cx, cy - r * 1.45); ctx.lineTo(cx, cy + r * 1.45);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(cx, cy, r * 0.36, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.restore();
-}
-
-function drawColorWheelEmblem(ctx, cx, cy, r, finish) {
-  ctx.save();
-  const slices = finish.useFoil
-    ? ['#9E7432', '#C89B49', '#EDD6A4', '#B5893D', '#F4E3B8', '#8F6426', '#DEC083', '#A67C37']
-    : finish.isKraft
-      ? ['#1C140C', '#7A2E25', '#1E5B57', '#B87A2A', '#3A281A', '#9F2B28', '#2A6A64', '#4B3622']
-      : ['#009FE3', '#00B5AD', '#7BC043', '#FFCC00', '#F37021', '#E6007E', '#8E2B8B', '#2E3192'];
-
-  const step = (Math.PI * 2) / slices.length;
-  for (let i = 0; i < slices.length; i++) {
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, r, i * step, (i + 1) * step);
-    ctx.closePath();
-    ctx.fillStyle = slices[i];
-    ctx.globalAlpha = finish.isKraft ? 0.88 : 0.96;
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  ctx.beginPath();
-  ctx.arc(cx, cy, r * 0.44, 0, Math.PI * 2);
-  ctx.fillStyle = finish.useFoil ? '#0D1014' : (finish.isKraft ? '#D1B089' : '#0D1014');
-  ctx.fill();
-
-  ctx.strokeStyle = finish.useFoil ? '#EDD6A4' : 'rgba(255,255,255,0.6)';
-  ctx.lineWidth = 3;
-  ctx.stroke();
-
-  ctx.fillStyle = finish.isKraft ? '#1C140C' : '#FFFFFF';
-  ctx.font = '800 32px "Space Grotesk", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('PS', cx, cy + 11);
-  ctx.restore();
-}
-
-function drawCmykControlBar(ctx, x, y, width, height, finish) {
-  const swatches = finish.useFoil
-    ? ['#9E7432', '#C89B49', '#EDD6A4', '#F4E3B8', '#303642', '#171B24']
-    : finish.isKraft
-      ? ['#1C140C', '#4B3622', '#7A2E25', '#1E5B57', '#B87A2A', '#E6CFA8']
-      : ['#009FE3', '#66C5EF', '#E6007E', '#F279B8', '#FFCC00', '#0D1014'];
-  const sw = width / swatches.length;
-  swatches.forEach((c, i) => {
-    ctx.fillStyle = c;
-    ctx.fillRect(x + i * sw, y, sw - 4, height);
-  });
-}
-
-function drawKraftSpeckles(ctx, W, H) {
-  ctx.save();
-  for (let i = 0; i < 420; i++) {
+  for (let i = 0; i < 480; i++) {
     const px = ((Math.sin(i * 19.3) * 43758.5) % 1 + 1) % 1 * W;
     const py = ((Math.cos(i * 47.9) * 29481.2) % 1 + 1) % 1 * H;
-    const r = 1.2 + (i % 4) * 0.85;
+    const r = 1.2 + (i % 4) * 0.9;
     ctx.fillStyle = i % 3 === 0 ? 'rgba(65, 42, 20, 0.24)' : 'rgba(255, 240, 214, 0.16)';
     ctx.beginPath();
-    ctx.ellipse(px, py, r * 2.1, r * 0.7, (i * 0.6) % Math.PI, 0, Math.PI * 2);
+    ctx.ellipse(px, py, r * 2.4, r * 0.68, (i * 0.65) % Math.PI, 0, Math.PI * 2);
     ctx.fill();
   }
+  ctx.restore();
+}
+
+function drawLinenPattern(ctx, W, H) {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(115, 98, 76, 0.10)';
+  ctx.lineWidth = 1.4;
+  for (let x = 0; x < W; x += 14) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, H);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
+  for (let y = 0; y < H; y += 14) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(W, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawGlossSheen(ctx, W, H) {
+  ctx.save();
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0.0, 'rgba(255, 255, 255, 0.55)');
+  g.addColorStop(0.32, 'rgba(255, 255, 255, 0.0)');
+  g.addColorStop(0.56, 'rgba(255, 255, 255, 0.28)');
+  g.addColorStop(1.0, 'rgba(180, 212, 238, 0.14)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
   ctx.restore();
 }
 
@@ -449,7 +429,7 @@ export function createSwatchMaps(finish, isMobilePerf = false) {
   const W = 1600, H = 1008;
   const scale = isMobilePerf ? 0.78 : 1;
 
-  // === 1. FRENTE DE LA MUESTRA ===
+  // === 1. FRENTE MINIMALISTA (SOLO TÍTULO + NOMBRE DEL PAPEL) ===
   const fc = document.createElement('canvas');
   fc.width = Math.round(W * scale);
   fc.height = Math.round(H * scale);
@@ -463,202 +443,79 @@ export function createSwatchMaps(finish, isMobilePerf = false) {
   fctx.fillStyle = bgGrad;
   fctx.fillRect(0, 0, W, H);
 
-  if (finish.isKraft) drawKraftSpeckles(fctx, W, H);
+  if (finish.isKraft) drawKraftFibers(fctx, W, H);
+  if (finish.isTextured) drawLinenPattern(fctx, W, H);
+  if (finish.id === 'ilustracion_brillo') drawGlossSheen(fctx, W, H);
 
-  const foilPaint = finish.useFoil ? createFoilGradient(fctx, 0, 0, W, H) : finish.accent;
-  const textPaint = finish.useFoil ? createFoilGradient(fctx, 110, 140, 920, 520) : finish.ink;
+  const titlePaint = finish.useFoil
+    ? createFoilGradient(fctx, W * 0.25, H * 0.34, W * 0.75, H * 0.56)
+    : finish.ink;
+  const linePaint = finish.useFoil ? createFoilGradient(fctx, W * 0.4, 0, W * 0.6, 0) : finish.accent;
 
-  // Arcos de prueba sutiles en el fondo (estética de pliego)
-  fctx.save();
-  fctx.strokeStyle = finish.useFoil ? foilPaint : finish.ink;
-  fctx.globalAlpha = finish.useFoil ? 0.11 : 0.045;
-  fctx.lineWidth = 2;
-  for (let r = 130; r < 1100; r += 44) {
-    fctx.beginPath();
-    fctx.arc(W * 0.80, H * 0.48, r, 0, Math.PI * 2);
-    fctx.stroke();
-  }
-  fctx.restore();
-
-  // Marco y marcas de corte
-  drawCropMarks(fctx, W, H, 68, 38, finish.useFoil ? foilPaint : finish.ink, finish.useFoil ? 0.72 : 0.42);
-  drawRegistrationTarget(fctx, W - 122, 122, 22, finish.useFoil ? foilPaint : finish.ink, 0.65);
-
-  fctx.save();
-  fctx.strokeStyle = finish.useFoil ? foilPaint : finish.ink;
-  fctx.globalAlpha = finish.useFoil ? 0.55 : 0.18;
-  fctx.lineWidth = 2.4;
-  fctx.beginPath();
-  fctx.roundRect(78, 78, W - 156, H - 156, 36);
-  fctx.stroke();
-  fctx.restore();
-
-  // Emblema cromático CMYK / Foil
-  drawColorWheelEmblem(fctx, W - 268, 452, 142, finish);
-
-  // Barra técnica CMYK inferior
-  drawCmykControlBar(fctx, 118, H - 150, 520, 26, finish);
-
-  // Tipografía principal real del cliente
-  fctx.fillStyle = finish.subInk;
-  fctx.font = '700 26px "JetBrains Mono", monospace';
-  fctx.fillText(`MUESTRA OFFSET · ${finish.specChip.toUpperCase()}`, 118, 186);
-
-  fctx.fillStyle = textPaint;
-  fctx.font = '700 104px "Space Grotesk", sans-serif';
-  fctx.fillText('Printing', 114, 344);
-  fctx.fillText('Shop', 114, 444);
-
-  fctx.fillStyle = finish.subInk;
-  fctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
-  fctx.fillText('Soluciones Gráficas', 120, 508);
-
-  fctx.fillStyle = finish.useFoil ? foilPaint : finish.accent;
-  fctx.fillRect(120, 550, 220, 6);
-
-  fctx.fillStyle = finish.ink;
-  fctx.font = '600 32px "Plus Jakarta Sans", sans-serif';
-  fctx.fillText('Revistas · Catálogos · Folletos · Packaging', 120, 624);
-
-  fctx.fillStyle = finish.subInk;
-  fctx.font = '700 27px "JetBrains Mono", monospace';
-  fctx.fillText('HEIDELBERG · ADAST · KOMORI', 120, 710);
-  fctx.fillText('PASAJE LANÍN 100 · BARRACAS, CABA', 120, 756);
+  fctx.textAlign = 'center';
 
   fctx.fillStyle = finish.subInk;
   fctx.font = '700 24px "JetBrains Mono", monospace';
-  fctx.textAlign = 'right';
-  fctx.fillText('66×48 CM  ·  71×102 CM', W - 118, H - 128);
+  fctx.fillText('MUESTRA DE TEXTURA', W / 2, 340);
+
+  fctx.fillStyle = titlePaint;
+  fctx.font = '700 104px "Space Grotesk", sans-serif';
+  fctx.fillText('Printing Shop', W / 2, 476);
+
+  fctx.fillStyle = linePaint;
+  fctx.fillRect(W / 2 - 90, 520, 180, 5);
+
+  fctx.fillStyle = finish.ink;
+  fctx.font = '600 42px "Plus Jakarta Sans", sans-serif';
+  fctx.fillText(finish.label, W / 2, 598);
+
   fctx.textAlign = 'left';
 
-  // === 2. MAPA DE RUGOSIDAD / BARNIZ UV SELECTIVO ===
-  // Valores OSCUROS = superficie brillante (laca sectorizada / hot stamping foil)
-  // Valores CLAROS  = papel mate
+  // === 2. MAPA DE RUGOSIDAD REAL (BRILLO, MATE, FOIL SELECTIVO) ===
   const rc = document.createElement('canvas');
   rc.width = isMobilePerf ? 480 : 800;
   rc.height = isMobilePerf ? 302 : 504;
   const rctx = rc.getContext('2d');
-  rctx.fillStyle = finish.id === 'ilustracion' ? '#B2B2B2' : (finish.useFoil ? '#D8D8D8' : '#E8E8E8');
+  rctx.fillStyle = finish.roughBaseHex || '#D8D8D8';
   rctx.fillRect(0, 0, rc.width, rc.height);
 
-  if (finish.id === 'ilustracion' || finish.useFoil) {
+  if (finish.useFoil) {
+    // Solo el título y la línea llevan brillo metálico de foil sobre cartulina mate
     rctx.save();
     rctx.scale(rc.width / W, rc.height / H);
-    const glossVal = finish.useFoil ? '#242424' : '#2C2C2C';
-    rctx.fillStyle = glossVal;
+    rctx.fillStyle = '#1E1E1E';
+    rctx.textAlign = 'center';
     rctx.font = '700 104px "Space Grotesk", sans-serif';
-    rctx.fillText('Printing', 114, 344);
-    rctx.fillText('Shop', 114, 444);
-
-    // Laca brillante en la rueda cromática + barra CMYK + línea
-    rctx.beginPath();
-    rctx.arc(W - 268, 452, 142, 0, Math.PI * 2);
-    rctx.fill();
-    rctx.fillRect(118, H - 150, 520, 26);
-    rctx.fillRect(120, 550, 220, 6);
-
-    rctx.strokeStyle = glossVal;
-    rctx.lineWidth = 4;
-    rctx.beginPath();
-    rctx.roundRect(78, 78, W - 156, H - 156, 36);
-    rctx.stroke();
+    rctx.fillText('Printing Shop', W / 2, 476);
+    rctx.fillRect(W / 2 - 90, 520, 180, 5);
     rctx.restore();
   }
 
-  // === 3. DORSO DE LA MUESTRA + QR REAL ===
+  // === 3. DORSO PURO DE TEXTURA (SOLO MARCA SUTIL) ===
   const bc = document.createElement('canvas');
   bc.width = Math.round(W * scale);
   bc.height = Math.round(H * scale);
   const bctx = bc.getContext('2d');
   bctx.scale(scale, scale);
 
-  bctx.fillStyle = finish.backBase;
+  const bGrad = bctx.createLinearGradient(W, 0, 0, H);
+  bGrad.addColorStop(0, makeThemedColor(finish.base, finish.useFoil ? 2 : 1));
+  bGrad.addColorStop(1, finish.baseGrad);
+  bctx.fillStyle = bGrad;
   bctx.fillRect(0, 0, W, H);
-  if (finish.isKraft) drawKraftSpeckles(bctx, W, H);
 
-  bctx.fillStyle = finish.backHeader;
-  bctx.fillRect(0, 0, W, 178);
+  if (finish.isKraft) drawKraftFibers(bctx, W, H);
+  if (finish.isTextured) drawLinenPattern(bctx, W, H);
+  if (finish.id === 'ilustracion_brillo') drawGlossSheen(bctx, W, H);
 
-  // Franja fina CMYK bajo el cabezal del dorso
-  const barColors = finish.useFoil
-    ? ['#9E7432', '#C89B49', '#EDD6A4', '#9E7432']
-    : ['#009FE3', '#E6007E', '#FFCC00', '#0D1014'];
-  barColors.forEach((col, i) => {
-    bctx.fillStyle = col;
-    bctx.fillRect((W / 4) * i, 178, W / 4, 12);
-  });
-
-  bctx.fillStyle = '#FFFFFF';
-  bctx.font = '700 44px "Space Grotesk", sans-serif';
-  bctx.fillText('PRINTING SHOP', 98, 92);
-  bctx.font = '600 24px "JetBrains Mono", monospace';
-  bctx.fillStyle = 'rgba(255,255,255,0.78)';
-  bctx.fillText('IMPRENTA OFFSET BUENOS AIRES · @IMPRESIONOFFSET', 98, 138);
-
-  const bInk = finish.useFoil ? '#F8F4EC' : '#11151B';
-  const bSub = finish.useFoil ? 'rgba(248,244,236,0.76)' : '#4E5866';
-
-  bctx.fillStyle = finish.useFoil ? createFoilGradient(bctx, 98, 250, 900, 340) : bInk;
-  bctx.font = '700 38px "Space Grotesk", sans-serif';
-  bctx.fillText('Casi 50 años de trayectoria', 98, 294);
-
-  bctx.fillStyle = bSub;
-  bctx.font = '500 29px "Plus Jakarta Sans", sans-serif';
-  bctx.fillText('Tiradas medianas y grandes para empresas', 98, 354);
-  bctx.fillText('e instituciones. Asesoramiento técnico.', 98, 398);
-
-  const specs = [
-    ['TEL / WHATSAPP', '+54 9 11 4399-7641'],
-    ['EMAIL', 'artesgraficasargentina@gmail.com'],
-    ['DIRECCIÓN', 'Pje. Lanin 100 · Barracas, CABA'],
-    ['SUSTRATO', `${finish.label} (${finish.specChip})`],
-  ];
-  let sy = 502;
-  specs.forEach(([k, v]) => {
-    bctx.fillStyle = finish.useFoil ? '#D9B66B' : '#009FE3';
-    bctx.font = '700 22px "JetBrains Mono", monospace';
-    bctx.fillText(k, 98, sy);
-    bctx.fillStyle = bInk;
-    bctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
-    bctx.fillText(v, 98, sy + 38);
-    sy += 96;
-  });
-
-  // Código QR escaneable real hacia printingshopsoluciones.com
-  const qrSize = 330;
-  const qrX = W - qrSize - 118;
-  const qrY = 310;
-  bctx.fillStyle = '#FFFFFF';
-  bctx.shadowColor = 'rgba(0,0,0,0.12)';
-  bctx.shadowBlur = 18;
-  bctx.beginPath();
-  bctx.roundRect(qrX - 30, qrY - 30, qrSize + 60, qrSize + 132, 26);
-  bctx.fill();
-  bctx.shadowBlur = 0;
-
-  if (typeof window.qrcode === 'function') {
-    const qr = window.qrcode(0, 'M');
-    qr.addData(WEB_URL);
-    qr.make();
-    const count = qr.getModuleCount();
-    const cell = qrSize / count;
-    bctx.fillStyle = '#0D1014';
-    for (let r = 0; r < count; r++) {
-      for (let c = 0; c < count; c++) {
-        if (qr.isDark(r, c)) {
-          bctx.fillRect(qrX + c * cell, qrY + r * cell, cell + 0.35, cell + 0.35);
-        }
-      }
-    }
-  }
-
-  bctx.fillStyle = '#0D1014';
-  bctx.font = '800 22px "JetBrains Mono", monospace';
   bctx.textAlign = 'center';
-  bctx.fillText('VER WEB OFICIAL', qrX + qrSize / 2, qrY + qrSize + 44);
-  bctx.font = '600 18px "JetBrains Mono", monospace';
-  bctx.fillStyle = '#5B6470';
-  bctx.fillText('printingshopsoluciones.com', qrX + qrSize / 2, qrY + qrSize + 76);
+  bctx.fillStyle = finish.subInk;
+  bctx.font = '700 28px "JetBrains Mono", monospace';
+  bctx.fillText(finish.label.toUpperCase(), W / 2, H / 2 - 8);
+  bctx.globalAlpha = 0.65;
+  bctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+  bctx.fillText('printingshopsoluciones.com', W / 2, H / 2 + 34);
+  bctx.globalAlpha = 1;
   bctx.textAlign = 'left';
 
   const aniso = isMobilePerf ? 4 : 8;
