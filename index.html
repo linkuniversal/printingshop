@@ -1,1 +1,460 @@
-PS
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Printing Shop Soluciones Gráficas | Imprenta Offset · Barracas, CABA</title>
+    <meta name="description" content="Imprenta Offset Buenos Aires. Revistas, Catálogos, Libros, Folletería y Packaging Personalizado. Casi 50 años de trayectoria en el Pasaje Lanín, Barracas, CABA.">
+    <meta name="theme-color" id="metaThemeColor" content="#F5F3EE">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <!-- PRELOAD DE ASSETS PRINCIPALES -->
+    <link rel="preload" as="image" href="./Logo%20circular%20de%20colores%20Printing%20Shop%20-%20B2B%20Optimizer.webp">
+    <link rel="preload" as="image" href="./fachadaexteriordellocal.webp">
+
+    <!-- TIPOGRAFÍAS EDITORIALES E INDUSTRIALES DE IMPRENTA -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./styles.css">
+
+    <!-- GENERADOR QR VECTORIAL PARA DORSO DE MUESTRA 3D -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+    <!-- IMPORT MAP THREE.JS PBR -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body class="preload" data-theme="paper">
+
+    <!-- TIRA TÉCNICA SUPERIOR DE CALIBRACIÓN CMYK -->
+    <div class="cmyk-proof-bar" aria-hidden="true">
+        <span class="cmyk-seg seg-c"></span>
+        <span class="cmyk-seg seg-m"></span>
+        <span class="cmyk-seg seg-y"></span>
+        <span class="cmyk-seg seg-k"></span>
+    </div>
+
+    <!-- FONDO VIVO DE IMPRENTA: TRAMA SEMITONO + CRUCES DE REGISTRO + GRANO DE PAPEL -->
+    <div class="press-stage-bg" aria-hidden="true">
+        <canvas id="pressCanvas"></canvas>
+        <div class="paper-fiber-grain"></div>
+        <div class="stage-vignette"></div>
+    </div>
+
+    <!-- MARQUESINA EDITORIAL SUPERIOR -->
+    <div class="top-marquee-bar" aria-label="Especialidades">
+        <div class="marquee-track">
+            <span>
+                CASI 50 AÑOS DE TRAYECTORIA <i class="cmk-dot c">●</i>
+                PASAJE LANÍN 100 · BARRACAS <i class="cmk-dot m">●</i>
+                HEIDELBERG · ADAST · KOMORI <i class="cmk-dot y">●</i>
+                REVISTAS · CATÁLOGOS · FOLLETOS · PACKAGING <i class="cmk-dot c">●</i>
+            </span>
+            <span>
+                CASI 50 AÑOS DE TRAYECTORIA <i class="cmk-dot c">●</i>
+                PASAJE LANÍN 100 · BARRACAS <i class="cmk-dot m">●</i>
+                HEIDELBERG · ADAST · KOMORI <i class="cmk-dot y">●</i>
+                REVISTAS · CATÁLOGOS · FOLLETOS · PACKAGING <i class="cmk-dot c">●</i>
+            </span>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR MAESTRO HUB (PROPORCIÓN LINKTREE ÁGIL) -->
+    <main class="hub-shell">
+
+        <!-- 1. BARRA SUPERIOR: MODO PAPEL / PRENSA & AUDIO TÁCTIL -->
+        <nav class="utility-dock" aria-label="Controles de apariencia y sonido">
+            <button type="button" class="glass-pill pill-control" id="themeToggleBtn" aria-label="Cambiar modo de color">
+                <span class="cmyk-micro-dots" aria-hidden="true">
+                    <i class="d-c"></i><i class="d-m"></i><i class="d-y"></i><i class="d-k"></i>
+                </span>
+                <span id="themeToggleLabel">Modo Prensa</span>
+            </button>
+
+            <button type="button" class="glass-pill pill-control" id="soundToggleBtn" aria-label="Activar o desactivar sonido táctil">
+                <span id="soundToggleLabel">🔈 Sonido</span>
+                <span class="toggle-track"><span class="toggle-knob"></span></span>
+            </button>
+        </nav>
+
+        <!-- 2. CABECERA: LOGO SUELTO ARRIBA CON MÁXIMA JERARQUÍA (SIN RECUADRO) -->
+        <header class="hero-header">
+            <div class="logo-free-stage">
+                <div class="logo-cmyk-aura" aria-hidden="true"></div>
+                <div class="logo-orbital-ring" aria-hidden="true"></div>
+                <div class="logo-coin-free" id="brandLogoCoin" title="Printing Shop Soluciones Gráficas">
+                    <img
+                        src="./Logo%20circular%20de%20colores%20Printing%20Shop%20-%20B2B%20Optimizer.webp"
+                        alt="Printing Shop Soluciones Gráficas"
+                        fetchpriority="high"
+                        decoding="async"
+                        onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://raw.githubusercontent.com/linkuniversal/printingshop/main/Logo%20circular%20de%20colores%20Printing%20Shop%20-%20B2B%20Optimizer.webp';}"
+                    >
+                </div>
+            </div>
+
+            <div class="brand-heading-block">
+                <h1 class="brand-title">Printing Shop</h1>
+                <span class="brand-subtitle">Soluciones Gráficas · Imprenta Offset</span>
+            </div>
+
+            <!-- ANIMACIÓN DE REGISTRO CMYK (INMUNE AL SCROLL VERTICAL) -->
+            <div class="reg-strip-badge" id="regContainer" role="button" tabindex="0" aria-label="Más de 40 años en el Pasaje Lanín">
+                <span id="regTextStart">Más de</span>
+                <span class="reg-target-wrap">
+                    <strong class="reg-highlight" id="regTextMid">40 años</strong>
+                </span>
+                <span id="regTextEnd">en Pasaje Lanín</span>
+                <span class="reg-crosshair" id="regCrosshair" aria-hidden="true"></span>
+            </div>
+
+            <p class="brand-bio-line">
+                <strong>Revistas · Catálogos · Folletos · Packaging</strong><br>
+                Servicio a empresas y particulares · Ciudad Autónoma de Buenos Aires
+            </p>
+
+            <!-- ACCESOS RÁPIDOS SOCIALES Y CONTACTO -->
+            <div class="quick-social-row" aria-label="Canales directos">
+                <a href="https://www.instagram.com/impresionoffset/" target="_blank" rel="noopener noreferrer" class="circle-social-btn" aria-label="Instagram @impresionoffset">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/printingshopsolucionesgraficas" target="_blank" rel="noopener noreferrer" class="circle-social-btn" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                    </svg>
+                </a>
+                <a href="https://www.printingshopsoluciones.com/" target="_blank" rel="noopener noreferrer" class="circle-social-btn" aria-label="Sitio Web Oficial">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                </a>
+                <a href="mailto:artesgraficasargentina@gmail.com" class="circle-social-btn" aria-label="Enviar correo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                </a>
+                <a href="https://www.google.com/maps/place/Printing+Shop+Soluciones+Gr%C3%A1ficas/@-34.6403296,-58.3818067,17z/data=!3m1!4b1!4m5!3m4!1s0x95bccb4918541339:0xc98cac31f6d1ec20!8m2!3d-34.6403296!4d-58.379618" target="_blank" rel="noopener noreferrer" class="circle-social-btn" aria-label="Ubicación Google Maps">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </a>
+            </div>
+        </header>
+
+        <!-- 3. HERO CTA PRINCIPAL: WHATSAPP PRESUPUESTO DIRECTO -->
+        <a id="heroWhatsAppBtn"
+           href="https://api.whatsapp.com/send?phone=5491143997641&text=Hola,%20quisiera%20recibir%20un%20presupuesto%20para%20la%20impresi%C3%B3n%20de%20mi%20trabajo.%20Muchas%20gracias."
+           target="_blank" rel="noopener noreferrer" class="hero-cta-card">
+            <div class="hero-cta-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zM12 20.21c-1.5 0-2.97-.4-4.26-1.16l-.31-.18-3.16.83.84-3.08-.2-.32A8.17 8.17 0 0 1 3.73 12c0-4.57 3.71-8.28 8.28-8.28 2.21 0 4.29.86 5.85 2.43a8.214 8.214 0 0 1 2.42 5.85c0 4.57-3.71 8.21-8.28 8.21zm4.53-6.17c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.76-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.58.13.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.17-.48-.29z"/>
+                </svg>
+            </div>
+            <div class="hero-cta-copy">
+                <span class="hero-eyebrow"><i class="live-dot"></i> Pedí tu presupuesto</span>
+                <h2 class="hero-headline">Consultar por WhatsApp</h2>
+                <span class="hero-sub">11 4399-7641 · Atención personalizada</span>
+            </div>
+            <span class="hero-arrow-disk" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- 4. GRILLA BENTO: 4 LÍNEAS PRINCIPALES + GUÍA DE PRESUPUESTO -->
+        <section class="bento-grid" aria-label="Líneas de impresión">
+
+            <button type="button" class="bento-card tone-c" data-modal="revistas">
+                <div class="bento-top">
+                    <span class="bento-idx">01 / EDITORIAL</span>
+                    <span class="bento-arrow" aria-hidden="true">↗</span>
+                </div>
+                <div>
+                    <h3 class="bento-title">Revistas, Catálogos y Libros</h3>
+                    <p class="bento-desc">Tiradas desde 100 ejemplares. Ilustración u obra.</p>
+                </div>
+            </button>
+
+            <button type="button" class="bento-card tone-m" data-modal="folleteria">
+                <div class="bento-top">
+                    <span class="bento-idx">02 / COMERCIAL</span>
+                    <span class="bento-arrow" aria-hidden="true">↗</span>
+                </div>
+                <div>
+                    <h3 class="bento-title">Folletería Profesional</h3>
+                    <p class="bento-desc">Folletos, dípticos, trípticos, afiches 70×100 e individuales.</p>
+                </div>
+            </button>
+
+            <button type="button" class="bento-card tone-y" data-modal="packaging">
+                <div class="bento-top">
+                    <span class="bento-idx">03 / PACKAGING</span>
+                    <span class="bento-arrow" aria-hidden="true">↗</span>
+                </div>
+                <div>
+                    <h3 class="bento-title">Packaging Personalizado</h3>
+                    <p class="bento-desc">Cartulina importada CMYK y bolsas. Desde 2.000 u.</p>
+                </div>
+            </button>
+
+            <button type="button" class="bento-card tone-k" data-modal="nosotros">
+                <div class="bento-top">
+                    <span class="bento-idx">04 / NOSOTROS</span>
+                    <span class="bento-arrow" aria-hidden="true">↗</span>
+                </div>
+                <div>
+                    <h3 class="bento-title">Casi 50 Años</h3>
+                    <p class="bento-desc">Equipos Heidelberg, Adast y Komori en Barracas.</p>
+                </div>
+            </button>
+
+            <!-- ACCESO COMPLETO: GUÍA INTERACTIVA PARA SOLICITAR PRESUPUESTO -->
+            <button type="button" class="bento-card full-span" id="openQuoteGuideBtn">
+                <div class="icon-box-golden" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+                    </svg>
+                </div>
+                <div class="full-span-text">
+                    <span class="bento-idx">GUÍA RÁPIDA · COTIZACIÓN PERSONALIZADA</span>
+                    <h3 class="bento-title">Guía para solicitar tu presupuesto</h3>
+                    <p class="bento-desc">Elegí el producto y enviá los datos exactos por WhatsApp.</p>
+                </div>
+                <span class="bento-arrow big" aria-hidden="true">↗</span>
+            </button>
+
+        </section>
+
+        <!-- 5. MUESTRARIO 3D PBR EN VIVO (TEXTURAS DE PAPEL + LACA UV + HOT STAMPING + KRAFT) -->
+        <section class="swatch-section-card" aria-label="Muestrario interactivo de papel y terminaciones">
+            <span class="crop-mark crop-tl" aria-hidden="true"></span>
+            <span class="crop-mark crop-tr" aria-hidden="true"></span>
+            <span class="crop-mark crop-bl" aria-hidden="true"></span>
+            <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+            <div class="section-head-row">
+                <div>
+                    <span class="section-kicker">Muestrario PBR · Relieve Real</span>
+                    <h2 class="section-title">Papeles y Terminaciones</h2>
+                </div>
+                <span class="spec-chip" id="swatchSpecChip">CMYK + Laca UV</span>
+            </div>
+
+            <div class="swatch-stage-wrap" id="swatchStageWrap">
+                <canvas id="swatchCanvas"></canvas>
+                <div class="swatch-stage-hint" id="swatchStageHint">Arrastrá para sentir el relieve · Tocá para voltear</div>
+                <div class="swatch-loader" id="swatchLoader">Preparando relieve 3D...</div>
+            </div>
+
+            <!-- SELECTOR DE 4 PAPELES / ACABADOS REALES DE IMPRENTA -->
+            <div class="finish-bar" id="swatchFinishBar" role="group" aria-label="Elegir sustrato y terminación">
+                <button type="button" class="finish-btn is-active" data-finish="ilustracion">
+                    <i class="finish-dot dot-ilus"></i><span>Ilustración UV</span>
+                </button>
+                <button type="button" class="finish-btn" data-finish="hotstamping">
+                    <i class="finish-dot dot-foil"></i><span>Hot Stamping</span>
+                </button>
+                <button type="button" class="finish-btn" data-finish="kraft">
+                    <i class="finish-dot dot-kraft"></i><span>Cartulina Kraft</span>
+                </button>
+                <button type="button" class="finish-btn" data-finish="obra">
+                    <i class="finish-dot dot-obra"></i><span>Obra Mate</span>
+                </button>
+            </div>
+
+            <div class="swatch-controls-row">
+                <span class="swatch-readout" id="swatchReadout">Laca sectorizada · Laminado mate o brillante</span>
+                <div class="swatch-mini-btns">
+                    <button type="button" class="mini-pill-btn" id="btnFlipSwatch">Voltear</button>
+                    <button type="button" class="mini-pill-btn" id="btnResetSwatch">Centrar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ENLACES DIRECTOS AL SITIO OFICIAL -->
+        <section class="compact-links-card" aria-label="Sitio web oficial">
+            <a href="https://www.printingshopsoluciones.com/" target="_blank" rel="noopener noreferrer" class="compact-link-row">
+                <div class="icon-box-golden small" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                </div>
+                <div class="row-copy">
+                    <strong>printingshopsoluciones.com</strong>
+                    <span>Sitio web oficial</span>
+                </div>
+                <span class="row-arrow">↗</span>
+            </a>
+
+            <a href="https://www.printingshopsoluciones.com/nuestros-clientes-imprenta-offset" target="_blank" rel="noopener noreferrer" class="compact-link-row">
+                <div class="icon-box-golden small" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div class="row-copy">
+                    <strong>Nuestros Clientes</strong>
+                    <span>Empresas e instituciones</span>
+                </div>
+                <span class="row-arrow">↗</span>
+            </a>
+
+            <a href="tel:+5491143997641" class="compact-link-row">
+                <div class="icon-box-golden small" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </div>
+                <div class="row-copy">
+                    <strong>+54 9 11 4399-7641</strong>
+                    <span>Llamada directa · Consulte por otros productos</span>
+                </div>
+                <span class="row-arrow">↗</span>
+            </a>
+        </section>
+
+        <!-- 7. GALERÍA REAL DE TRABAJOS & TALLER (7 FOTOS DEL REPOSITORIO) -->
+        <section class="gallery-card" aria-label="Galería de trabajos e imprenta">
+            <div class="section-head-row">
+                <div>
+                    <span class="section-kicker">Trabajos &amp; Pasaje Lanín</span>
+                    <h2 class="section-title">Galería Real</h2>
+                </div>
+                <div class="gallery-nav-btns">
+                    <button type="button" class="strip-btn" id="galPrevBtn" aria-label="Anterior">‹</button>
+                    <button type="button" class="strip-btn" id="galNextBtn" aria-label="Siguiente">›</button>
+                </div>
+            </div>
+            <div class="photo-strip" id="galleryStrip"></div>
+        </section>
+
+        <!-- 8. HORARIOS EN VIVO (CABA UTC-3) -->
+        <article class="hours-card" aria-label="Horario de atención">
+            <div class="section-head-row">
+                <h2 class="section-title">Horario de Atención</h2>
+                <span class="live-status-pill" id="liveStatusPill">Verificando...</span>
+            </div>
+            <div class="hours-table">
+                <div class="hours-row" id="slotMonFri">
+                    <span>Lunes a Viernes</span>
+                    <span class="hours-time">08:00 a 18:00 h</span>
+                </div>
+                <p class="hours-note">*Hora de Argentina (UTC-3). Confirmar días feriados o entregas por WhatsApp.</p>
+            </div>
+        </article>
+
+        <!-- 9. UBICACIÓN: PASAJE LANÍN 100, BARRACAS -->
+        <section class="map-card" aria-label="Ubicación en Barracas">
+            <div class="section-head-row">
+                <div>
+                    <span class="section-kicker">Patrimonio Cultural de Barracas</span>
+                    <h2 class="section-title">Pasaje Lanín 100</h2>
+                </div>
+                <span class="spec-chip">C1274AEB</span>
+            </div>
+            <p class="map-address">Pje. Lanin 100, C1274AEB Cdad. Autónoma de Buenos Aires, Argentina · 9J5C+R5</p>
+            <div class="map-frame-wrap">
+                <iframe
+                    title="Mapa de Printing Shop Soluciones Gráficas"
+                    src="https://maps.google.com/maps?q=Printing+Shop+Soluciones+Gr%C3%A1ficas,+Pje.+Lanin+100,+C1274AEB+CABA,+Argentina&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                    loading="lazy"
+                    allowfullscreen=""
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <a href="https://www.google.com/maps/place/Printing+Shop+Soluciones+Gr%C3%A1ficas/@-34.6403296,-58.3818067,17z/data=!3m1!4b1!4m5!3m4!1s0x95bccb4918541339:0xc98cac31f6d1ec20!8m2!3d-34.6403296!4d-58.379618"
+               target="_blank" rel="noopener noreferrer" class="map-cta-bar">
+                <span>Abrir ubicación en Google Maps</span>
+                <span>Cómo llegar ↗</span>
+            </a>
+        </section>
+
+        <!-- 10. FOOTER EDITORIAL -->
+        <footer class="hub-footer">
+            <div class="footer-brand-badge">
+                <span class="cmyk-micro-dots" aria-hidden="true">
+                    <i class="d-c"></i><i class="d-m"></i><i class="d-y"></i><i class="d-k"></i>
+                </span>
+                <span>PRINTING SHOP SOLUCIONES GRÁFICAS</span>
+            </div>
+            <p class="footer-legal">
+                artesgraficasargentina@gmail.com<br>
+                Ciudad Autónoma de Buenos Aires - Barracas · @impresionoffset
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- BOTÓN FLOTANTE SMART SCROLL WHATSAPP -->
+    <a id="floatingConcierge"
+       href="https://api.whatsapp.com/send?phone=5491143997641&text=Hola,%20quisiera%20recibir%20un%20presupuesto%20para%20la%20impresi%C3%B3n%20de%20mi%20trabajo.%20Muchas%20gracias."
+       target="_blank" rel="noopener noreferrer" class="floating-concierge" aria-label="Pedir presupuesto por WhatsApp">
+        <span class="floating-pill">Presupuesto</span>
+        <span class="floating-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zM12 20.21c-1.5 0-2.97-.4-4.26-1.16l-.31-.18-3.16.83.84-3.08-.2-.32A8.17 8.17 0 0 1 3.73 12c0-4.57 3.71-8.28 8.28-8.28 2.21 0 4.29.86 5.85 2.43a8.214 8.214 0 0 1 2.42 5.85c0 4.57-3.71 8.21-8.28 8.21zm4.53-6.17c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.76-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.58.13.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.17-.48-.29z"/>
+            </svg>
+        </span>
+    </a>
+
+    <!-- MODAL 1: INFO DETALLADA (NOSOTROS / REVISTAS / FOLLETERÍA / PACKAGING) -->
+    <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="infoModalTitle">Información</h3>
+                <button type="button" class="btn-modal-close" data-close="infoModal" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="modal-scroll" id="infoModalBody"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: GUÍA INTERACTIVA PARA SOLICITAR PRESUPUESTO -->
+    <div class="modal-backdrop" id="quoteModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>Guía para solicitar tu presupuesto</h3>
+                <button type="button" class="btn-modal-close" data-close="quoteModal" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="modal-scroll">
+                <div class="quote-tabs" id="quoteTabs" role="tablist">
+                    <button type="button" class="quote-tab-btn is-active" data-quote="revistas">Revistas</button>
+                    <button type="button" class="quote-tab-btn" data-quote="libros">Libros / Catálogos</button>
+                    <button type="button" class="quote-tab-btn" data-quote="folletos">Folletos / Afiches</button>
+                    <button type="button" class="quote-tab-btn" data-quote="packaging">Bolsas / Packaging</button>
+                </div>
+                <div class="quote-checklist-box" id="quoteChecklist"></div>
+                <p class="quote-foot-note">CONSULTE POR OTROS PRODUCTOS, REALIZAMOS TODO TIPO DE TRABAJOS</p>
+                <a id="quoteWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="modal-primary-btn">
+                    Solicito Presupuesto por WhatsApp ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: LIGHTBOX FULLSCREEN -->
+    <div class="modal-backdrop" id="galleryLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="lightbox-card">
+            <div class="modal-head">
+                <span class="lb-counter" id="lbCounter">1 / 7</span>
+                <button type="button" class="btn-modal-close" data-close="galleryLightbox" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="lightbox-stage" id="lbTouchArea">
+                <button type="button" class="lb-arrow lb-prev" id="lbPrevBtn" aria-label="Anterior">‹</button>
+                <img id="lbMainImg" src="" alt="Printing Shop Soluciones Gráficas">
+                <button type="button" class="lb-arrow lb-next" id="lbNextBtn" aria-label="Siguiente">›</button>
+            </div>
+            <div class="lb-caption" id="lbCaption">Printing Shop · Barracas</div>
+        </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
