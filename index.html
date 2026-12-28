@@ -20,9 +20,6 @@
 
     <link rel="stylesheet" href="./styles.css">
 
-    <!-- GENERADOR QR VECTORIAL PARA DORSO DE MUESTRA 3D -->
-    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-
     <!-- IMPORT MAP THREE.JS PBR -->
     <script type="importmap">
         {
@@ -86,7 +83,7 @@
             </button>
         </nav>
 
-        <!-- 2. CABECERA: LOGO SUELTO ARRIBA CON MÁXIMA JERARQUÍA (SIN RECUADRO) -->
+        <!-- 2. CABECERA: LOGO SUELTO ARRIBA CON MÁXIMA JERARQUÍA (SIN RECUADRO NI RECORTE) -->
         <header class="hero-header">
             <div class="logo-free-stage">
                 <div class="logo-cmyk-aura" aria-hidden="true"></div>
@@ -233,8 +230,8 @@
 
         </section>
 
-        <!-- 5. MUESTRARIO 3D PBR EN VIVO (TEXTURAS DE PAPEL + LACA UV + HOT STAMPING + KRAFT) -->
-        <section class="swatch-section-card" aria-label="Muestrario interactivo de papel y terminaciones">
+        <!-- 5. MUESTRARIO 3D PBR EN VIVO (SOLO TEXTURAS DE PAPELES Y TERMINACIONES) -->
+        <section class="swatch-section-card" aria-label="Muestrario interactivo de texturas de papel">
             <span class="crop-mark crop-tl" aria-hidden="true"></span>
             <span class="crop-mark crop-tr" aria-hidden="true"></span>
             <span class="crop-mark crop-bl" aria-hidden="true"></span>
@@ -243,27 +240,33 @@
             <div class="section-head-row">
                 <div>
                     <span class="section-kicker">Muestrario PBR · Relieve Real</span>
-                    <h2 class="section-title">Papeles y Terminaciones</h2>
+                    <h2 class="section-title">Texturas de Papel</h2>
                 </div>
-                <span class="spec-chip" id="swatchSpecChip">CMYK + Laca UV</span>
+                <span class="spec-chip" id="swatchSpecChip">Brillo</span>
             </div>
 
             <div class="swatch-stage-wrap" id="swatchStageWrap">
                 <canvas id="swatchCanvas"></canvas>
-                <div class="swatch-stage-hint" id="swatchStageHint">Arrastrá para sentir el relieve · Tocá para voltear</div>
-                <div class="swatch-loader" id="swatchLoader">Preparando relieve 3D...</div>
+                <div class="swatch-stage-hint" id="swatchStageHint">Arrastrá para ver el relieve · Tocá para voltear</div>
+                <div class="swatch-loader" id="swatchLoader">Preparando textura...</div>
             </div>
 
-            <!-- SELECTOR DE 4 PAPELES / ACABADOS REALES DE IMPRENTA -->
-            <div class="finish-bar" id="swatchFinishBar" role="group" aria-label="Elegir sustrato y terminación">
-                <button type="button" class="finish-btn is-active" data-finish="ilustracion">
-                    <i class="finish-dot dot-ilus"></i><span>Ilustración UV</span>
+            <!-- SELECTOR DE 6 PAPELES / ACABADOS REALES DE IMPRENTA -->
+            <div class="finish-bar" id="swatchFinishBar" role="group" aria-label="Elegir textura de papel">
+                <button type="button" class="finish-btn is-active" data-finish="ilustracion_brillo">
+                    <i class="finish-dot dot-brillo"></i><span>Ilustr. Brillo</span>
+                </button>
+                <button type="button" class="finish-btn" data-finish="ilustracion_mate">
+                    <i class="finish-dot dot-mate"></i><span>Ilustr. Mate</span>
+                </button>
+                <button type="button" class="finish-btn" data-finish="kraft">
+                    <i class="finish-dot dot-kraft"></i><span>Papel Madera</span>
+                </button>
+                <button type="button" class="finish-btn" data-finish="texturado">
+                    <i class="finish-dot dot-texturado"></i><span>Texturado</span>
                 </button>
                 <button type="button" class="finish-btn" data-finish="hotstamping">
                     <i class="finish-dot dot-foil"></i><span>Hot Stamping</span>
-                </button>
-                <button type="button" class="finish-btn" data-finish="kraft">
-                    <i class="finish-dot dot-kraft"></i><span>Cartulina Kraft</span>
                 </button>
                 <button type="button" class="finish-btn" data-finish="obra">
                     <i class="finish-dot dot-obra"></i><span>Obra Mate</span>
@@ -271,7 +274,7 @@
             </div>
 
             <div class="swatch-controls-row">
-                <span class="swatch-readout" id="swatchReadout">Laca sectorizada · Laminado mate o brillante</span>
+                <span class="swatch-readout" id="swatchReadout">Papel ilustración brillante · Acabado liso y luminoso</span>
                 <div class="swatch-mini-btns">
                     <button type="button" class="mini-pill-btn" id="btnFlipSwatch">Voltear</button>
                     <button type="button" class="mini-pill-btn" id="btnResetSwatch">Centrar</button>
